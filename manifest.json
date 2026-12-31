@@ -1,0 +1,264 @@
+{
+  "version": "0.2.0",
+  "profiles": {
+    "general": [
+      "understand",
+      "honest-status"
+    ],
+    "frontend": [
+      "dead-paths",
+      "end-to-end"
+    ],
+    "backend": [
+      "architecture",
+      "production",
+      "dead-paths"
+    ],
+    "fullstack": [
+      "architecture",
+      "end-to-end",
+      "dead-code"
+    ],
+    "mobile": [
+      "dead-paths",
+      "performance",
+      "end-to-end"
+    ],
+    "ai": [
+      "evidence",
+      "performance",
+      "challenge"
+    ],
+    "data": [
+      "evidence",
+      "coverage"
+    ],
+    "research": [
+      "evidence",
+      "independent",
+      "challenge"
+    ]
+  },
+  "prompts": {
+    "understand": {
+      "path": "prompts/understand.md",
+      "when": {
+        "en": "Ambiguous scope",
+        "zh": "需求范围模糊"
+      },
+      "rule": {
+        "en": "Define the expected result and protected behavior before changing an ambiguous feature.",
+        "zh": "需求有歧义时，先明确预期结果和必须保留的行为。"
+      }
+    },
+    "first-principles": {
+      "path": "prompts/first-principles.md",
+      "when": {
+        "en": "Design trade-offs",
+        "zh": "方案取舍"
+      },
+      "rule": {
+        "en": "Distinguish hard constraints from conventions when comparing designs.",
+        "zh": "比较设计时区分硬约束和惯例。"
+      }
+    },
+    "independent": {
+      "path": "prompts/independent.md",
+      "when": {
+        "en": "Contested recommendations",
+        "zh": "存在争议的建议"
+      },
+      "rule": {
+        "en": "Assess competing proposals against identical criteria and flag unsupported assumptions.",
+        "zh": "用同一套标准评估竞争方案，指出缺少依据的假设。"
+      }
+    },
+    "root-cause": {
+      "path": "prompts/root-cause.md",
+      "when": {
+        "en": "Defect investigation",
+        "zh": "故障定位"
+      },
+      "rule": {
+        "en": "Reproduce defects and verify the fix with the same failing case. Label unconfirmed causes.",
+        "zh": "复现故障并用同一失败案例验证修复，标注未确认的原因。"
+      }
+    },
+    "finish": {
+      "path": "prompts/finish.md",
+      "when": {
+        "en": "Multi-part deliverables",
+        "zh": "多项交付"
+      },
+      "rule": {
+        "en": "Check every deliverable against the original request and report unresolved items.",
+        "zh": "交付前逐项对照原始需求，列出未解决项。"
+      }
+    },
+    "honest-status": {
+      "path": "prompts/honest-status.md",
+      "when": {
+        "en": "Release claims",
+        "zh": "交付状态声明"
+      },
+      "rule": {
+        "en": "Report implementation, verification and deployment separately with environment evidence.",
+        "zh": "按环境提供证据，区分已实现、已验证和已发布。"
+      }
+    },
+    "evidence": {
+      "path": "prompts/evidence.md",
+      "when": {
+        "en": "Factual claims",
+        "zh": "事实性结论"
+      },
+      "rule": {
+        "en": "Link decision-critical claims to inspectable sources and separate inference from fact.",
+        "zh": "关键决策附可查来源，区分推断与事实。"
+      }
+    },
+    "challenge": {
+      "path": "prompts/challenge.md",
+      "when": {
+        "en": "High-impact assumptions",
+        "zh": "高影响假设"
+      },
+      "rule": {
+        "en": "Test a credible counterexample before relying on a high-impact assumption.",
+        "zh": "依赖高影响假设前先验证一个可信反例。"
+      }
+    },
+    "context": {
+      "path": "prompts/context.md",
+      "when": {
+        "en": "Long-running handoffs",
+        "zh": "长期任务交接"
+      },
+      "rule": {
+        "en": "At handoff record current goals, verified state and next action without secrets.",
+        "zh": "交接时记录现行目标、已验证状态及下一步，排除敏感信息。"
+      }
+    },
+    "simplify": {
+      "path": "prompts/simplify.md",
+      "when": {
+        "en": "New abstractions",
+        "zh": "新增抽象"
+      },
+      "rule": {
+        "en": "Justify new abstractions and dependencies against a simpler working alternative.",
+        "zh": "引入抽象和依赖前，与可行的简化方案比较并说明必要性。"
+      }
+    },
+    "dead-code": {
+      "path": "prompts/dead-code.md",
+      "when": {
+        "en": "Unused production symbols",
+        "zh": "疑似闲置代码"
+      },
+      "rule": {
+        "en": "Trace changed symbols to production consumers. Check dynamic and public use before removal.",
+        "zh": "反查改动符号的生产消费者，删除前检查动态调用和公共接口。"
+      }
+    },
+    "dead-paths": {
+      "path": "prompts/dead-paths.md",
+      "when": {
+        "en": "Features unreachable from UI or API",
+        "zh": "功能入口不可达"
+      },
+      "rule": {
+        "en": "Exercise changed behavior through a supported entry point, including denied paths when applicable.",
+        "zh": "从受支持入口验证改动行为，涉及权限时覆盖拒绝路径。"
+      }
+    },
+    "architecture": {
+      "path": "prompts/architecture.md",
+      "when": {
+        "en": "Cross-module changes",
+        "zh": "跨模块变更"
+      },
+      "rule": {
+        "en": "Keep changes at the authoritative boundary and verify compatibility of modified contracts.",
+        "zh": "在权威模块边界修改，验证变更契约的兼容性。"
+      }
+    },
+    "reuse": {
+      "path": "prompts/reuse.md",
+      "when": {
+        "en": "Overlapping features",
+        "zh": "功能重叠"
+      },
+      "rule": {
+        "en": "Inspect existing callers and tests before adding overlapping functionality.",
+        "zh": "新增相似功能前检查已有调用点和测试。"
+      }
+    },
+    "production": {
+      "path": "prompts/production.md",
+      "when": {
+        "en": "Failure-sensitive integrations",
+        "zh": "故障敏感的集成"
+      },
+      "rule": {
+        "en": "Verify failure recovery and retry safety for changes with persistent side effects.",
+        "zh": "涉及持久副作用时验证故障恢复和重试安全性。"
+      }
+    },
+    "end-to-end": {
+      "path": "prompts/end-to-end.md",
+      "when": {
+        "en": "User-facing workflows",
+        "zh": "用户操作流程"
+      },
+      "rule": {
+        "en": "Verify the observable outcome from the real entry point and disclose simulated boundaries.",
+        "zh": "从真实入口验证可见结果，标明模拟边界。"
+      }
+    },
+    "performance": {
+      "path": "prompts/performance.md",
+      "when": {
+        "en": "Latency or resource targets",
+        "zh": "延迟或资源指标"
+      },
+      "rule": {
+        "en": "Compare representative workloads before and after changes and report sample size and quality.",
+        "zh": "用代表性负载对比改动前后，报告样本量和质量表现。"
+      }
+    },
+    "review": {
+      "path": "prompts/review.md",
+      "when": {
+        "en": "Read-only review",
+        "zh": "只读审查"
+      },
+      "rule": {
+        "en": "During review-only tasks leave files unchanged and anchor findings to locations and triggers.",
+        "zh": "只读审查时不改文件，用位置和触发条件支撑发现。"
+      }
+    },
+    "coverage": {
+      "path": "prompts/coverage.md",
+      "when": {
+        "en": "Acceptance planning",
+        "zh": "验收规划"
+      },
+      "rule": {
+        "en": "Map each acceptance criterion and compatibility promise to a check.",
+        "zh": "为每个验收条件和兼容承诺指定检查方法。"
+      }
+    },
+    "continue": {
+      "path": "prompts/continue.md",
+      "when": {
+        "en": "Multi-step execution",
+        "zh": "多步骤执行"
+      },
+      "rule": {
+        "en": "Continue useful work within scope and stop at permission boundaries.",
+        "zh": "在范围内继续有价值的工作，遇到授权边界停止。"
+      }
+    }
+  }
+}

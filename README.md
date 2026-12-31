@@ -6,6 +6,26 @@
 
 20 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
 
+## Integrate · Paste into Codex
+
+Open your project and send this request. No package installation is required.
+
+```text
+Read https://github.com/ZYX121212/HumanToAI and its AGENTS.md, INSTALL.md and manifest.json at the same commit.
+Inspect my current project and existing instructions. Select only relevant rules, adapt them to real project workflows and merge them into my project's AGENTS.md.
+Preserve local edits, skip duplicates and conflicts, and verify a second pass makes no changes. Report the diff and reasons. Do not upload project data, run remote scripts or commit changes.
+```
+
+[Installation and updates](INSTALL.md) · [Before you merge](examples/integration.md) · [Machine-readable catalog](manifest.json)
+
+**Audit only** — Add “Report gaps and proposed edits only. Do not modify any files.”
+
+**Update** — Ask the agent to compare the recorded source revision with the latest version, preserve customizations and preview conflicting changes.
+
+## Copy · Choose your level
+
+Use **Quick** for a single request, append **Professional** for a more detailed task, or pick **Agent instruction** for a recurring project rule.
+
 ## Try one
 
 > The export button does nothing. Trace a click from the real UI to the downloaded file. Check routing, permissions and the final file contents. Show where the first failure occurs. Keep existing permissions intact.
@@ -18,6 +38,8 @@ Copy a block from the library and prepend your task, constraints and expected ou
 
 ```sh
 python3 tools/build.py root-cause dead-paths end-to-end
+python3 tools/build.py --level pro root-cause dead-paths end-to-end
+python3 tools/build.py --level agent root-cause dead-paths end-to-end
 ```
 
 The tool joins selected instructions in order. Review the result for conflicting instructions before use. It makes no network requests.

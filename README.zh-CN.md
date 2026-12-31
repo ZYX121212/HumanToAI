@@ -6,6 +6,26 @@
 
 20 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
 
+## 接入项目 · 复制给 Codex
+
+打开自己的项目，发送下面这段话即可，无需安装软件包。
+
+```text
+阅读 https://github.com/ZYX121212/HumanToAI 及同一提交下的 AGENTS.md、INSTALL.md 和 manifest.json。
+分析我当前的项目和已有规范，只挑选与项目相关的规则，结合真实开发流程改写，整合到本项目的 AGENTS.md。
+保留已有内容与本地修改，跳过重复和冲突项，验证再次执行不会重复添加。报告差异和选择理由。不要上传项目数据、执行远程脚本或提交代码。
+```
+
+[安装与更新](INSTALL.md#中文) · [合并示例](examples/integration.md) · [机器可读清单](manifest.json)
+
+**只想审查**，可以在末尾追加「本次只报告规范缺口和建议差异，不修改任何文件。」
+
+**后续更新**，可以说「对比 HumanToAI 已记录的来源版本和最新版本，保留自定义修改，更新适用规则，冲突项只展示差异。」
+
+## 直接复制 · 选择使用层级
+
+单次任务用**快速版**，复杂任务追加**专业版**，项目反复需要的要求选用**长期规则**。
+
 ## 试试这一条
 
 > 点击导出按钮后没有反应。请从真实界面跟踪点击事件，直到文件下载完成。检查路由、权限和最终文件内容，指出第一个出错的位置。保留原有权限限制。
@@ -18,6 +38,8 @@
 
 ```sh
 python3 tools/build.py --lang zh root-cause dead-paths end-to-end
+python3 tools/build.py --level pro --lang zh root-cause dead-paths end-to-end
+python3 tools/build.py --level agent --lang zh root-cause dead-paths end-to-end
 ```
 
 工具按顺序拼接所选提示词，全程离线。使用前请检查组合后的指令是否冲突。
