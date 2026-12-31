@@ -1,0 +1,61 @@
+# HumanToAI
+
+**AI 正在变得越来越聪明，让我们也更善于与它协作。**
+
+[English](README.md) · [完整示例](examples/export.md#中文示例) · [贡献指南](CONTRIBUTING.md)
+
+20 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
+
+## 试试这一条
+
+> 点击导出按钮后没有反应。请从真实界面跟踪点击事件，直到文件下载完成。检查路由、权限和最终文件内容，指出第一个出错的位置。保留原有权限限制。
+
+功能写好了却用不到，先查[不可达路径](prompts/dead-paths.md)。一段代码似乎没人调用，先查[死代码](prompts/dead-code.md)。[完整示例](examples/export.md#中文示例)展示了两者的区别。
+
+## 组合使用
+
+在提示词前写明任务、约束和期望结果。也可以在仓库根目录用 Python 3.9 或更高版本运行以下命令。
+
+```sh
+python3 tools/build.py --lang zh root-cause dead-paths end-to-end
+```
+
+工具按顺序拼接所选提示词，全程离线。使用前请检查组合后的指令是否冲突。
+
+## 提示词目录
+
+### 思考与执行
+
+| 提示词 | 验收问题 |
+|---|---|
+| [先理解再执行](prompts/understand.md) | 其他人能否判断任务何时完成？ |
+| [第一性原理](prompts/first-principles.md) | 什么约束排除了最便宜的方案？ |
+| [独立判断](prompts/independent.md) | 如果我改变偏好，证据还能支持原结论吗？ |
+| [根因分析](prompts/root-cause.md) | 在隔离环境撤回改动后，症状会重现吗？ |
+| [完成全部任务](prompts/finish.md) | 每个要求都有结果或具体阻碍吗？ |
+| [避免虚假完成](prompts/honest-status.md) | 审查者今天可以独立核实哪条结论？ |
+| [依据证据回答](prompts/evidence.md) | 引用材料真的支持对应主张吗？ |
+| [主动证伪](prompts/challenge.md) | 什么现象能推翻方案？ |
+| [保持上下文](prompts/context.md) | 新协作者能否直接接续工作？ |
+| [最小复杂度](prompts/simplify.md) | 删去什么仍能通过所有验收？ |
+
+### 软件工程
+
+| 提示词 | 验收问题 |
+|---|---|
+| [清理死代码](prompts/dead-code.md) | 每个保留的符号由哪个生产入口触发？ |
+| [排查不可达路径](prompts/dead-paths.md) | 真实入口确实触发了目标实现吗？ |
+| [架构优先](prompts/architecture.md) | 两个组件是否可能对同一状态给出矛盾结果？ |
+| [优先复用](prompts/reuse.md) | 哪一项具体需求无法通过复用满足？ |
+| [生产就绪](prompts/production.md) | 请求成功但响应丢失会发生什么？ |
+| [端到端验证](prompts/end-to-end.md) | 审查者能复现相同的用户操作吗？ |
+| [性能工程](prompts/performance.md) | 相同条件下用户能更早看到结果吗？ |
+| [独立代码审查](prompts/review.md) | 每个缺陷都能按报告复现吗？ |
+| [需求完整性](prompts/coverage.md) | 每个原始约束都有对应检查吗？ |
+| [持续自主执行](prompts/continue.md) | 约定范围内还有值得执行的工作吗？ |
+
+## 验证与许可
+
+首批模板为原创内容，**尚未经过效果对照评测**。比较提示词时请固定模型、工具、任务和初始状态，公开基线、重复次数、失败案例和评分标准。移除凭据和私人信息。
+
+采用 [MIT 许可](LICENSE)，欢迎用中文或英文参与贡献。
