@@ -14,7 +14,13 @@ Paste the [starter prompt](README.md) into an agent working in the **target proj
 
 ### Before a task
 
-Recommend [missing-requirements](prompts/missing-requirements.md) across domains. Check existing context, surface consequential omissions with concrete suggestions, and avoid routine questionnaires. Preserve stricter output formats. Existing projects can merge the agent rule into their instructions or add its ID to the full CLI selection.
+For ordinary tasks recommend three distinct behaviors, skipping existing equivalents.
+
+- [Boundaries](prompts/missing-requirements.md) — Check the project first. Ask only if a consequential choice remains open, with a recommendation.
+- [Professional work](prompts/professional-completion.md) — Use applicable skills and checks automatically within scope. Do not ask whether to test or handle errors.
+- [Optional ideas](prompts/proactive-suggestions.md) — Explain the benefit and cost when useful. Keep extras out of the implementation until approved.
+
+Upgrading from 0.4.0? The old ID `missing-requirements` now covers boundaries. Keep it and all other previously selected IDs. Add `professional-completion` and `proactive-suggestions` for the full behavior. For manual sections merge all three by meaning. Preserve the read-only audit profile.
 
 ### Engineering defaults
 
@@ -47,7 +53,13 @@ Add `--apply` after reviewing a preview. Removal leaves the file and may leave b
 
 ### 任务开始前
 
-跨领域默认推荐[主动指出需求遗漏](prompts/missing-requirements.md)。先查已有信息，有重要遗漏时明确说明影响并给出建议，避免例行盘问。保留用户指定的严格输出格式。已接入的项目可合并这条长期规则，或在命令行的完整 ID 列表中追加该项。
+常规任务默认推荐三项互补规则，已有等效要求时按含义去重。
+
+- [明确需求边界](prompts/missing-requirements.md)。先查项目，只追问无法推断的关键决定，并给出推荐方案。
+- [自动补全专业要求](prompts/professional-completion.md)。在范围内自动匹配技能和检查，直接完成必要工作，不询问要不要测试或处理异常。
+- [主动建议潜在需求](prompts/proactive-suggestions.md)。有价值时说明扩展的收益和代价，未获同意不实现。
+
+从 0.4.0 更新时，旧 ID `missing-requirements` 现聚焦需求边界。保留它和之前选择的其他 ID，再追加 `professional-completion` 和 `proactive-suggestions`。手工区块按含义合并三条规则。只读全仓审计组合保持独立。
 
 ### 工程默认项
 

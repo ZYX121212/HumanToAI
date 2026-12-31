@@ -1,19 +1,25 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "profiles": {
     "general": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "understand",
       "honest-status"
     ],
     "frontend": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle",
       "dead-paths",
       "end-to-end"
     ],
     "backend": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle",
       "architecture",
       "production",
@@ -21,6 +27,8 @@
     ],
     "fullstack": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle",
       "architecture",
       "end-to-end",
@@ -28,6 +36,8 @@
     ],
     "mobile": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle",
       "dead-paths",
       "performance",
@@ -35,6 +45,8 @@
     ],
     "ai": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle",
       "evidence",
       "performance",
@@ -42,18 +54,24 @@
     ],
     "data": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle",
       "evidence",
       "coverage"
     ],
     "research": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "evidence",
       "independent",
       "challenge"
     ],
     "engineering": [
       "missing-requirements",
+      "professional-completion",
+      "proactive-suggestions",
       "engineering-lifecycle"
     ],
     "repository-audit": [
@@ -395,12 +413,34 @@
     "missing-requirements": {
       "path": "prompts/missing-requirements.md",
       "when": {
-        "en": "A request may omit decisions that change the outcome",
-        "zh": "任务可能漏掉影响结果的关键决定"
+        "en": "Unresolved decisions about what to deliver",
+        "zh": "交付边界不明确"
       },
       "rule": {
-        "en": "Check context first. Explicitly flag material omissions with their impact and a concrete recommendation. Ask only about unresolved decisions that affect the outcome or require authorization. State safe assumptions and continue independent work. Keep optional ideas out of scope. If the request is complete, proceed directly.",
-        "zh": "接到任务先核对上下文。主动向用户指出重要遗漏，逐项说明影响和具体建议。只追问仍会改变结果或需要授权的决定。说明安全假设并继续独立工作。可选建议不擅自执行，没有重要遗漏就直接推进。"
+        "en": "Infer scope from the request and existing evidence. Ask only about unresolved consequential boundaries, with a recommendation and trade-off. Continue independent authorized work.",
+        "zh": "结合需求和已有证据确定范围。仅对仍不明确且影响结果的边界提问，给出建议与取舍，继续已授权的独立工作。"
+      }
+    },
+    "professional-completion": {
+      "path": "prompts/professional-completion.md",
+      "when": {
+        "en": "Routine work needed for a reliable result",
+        "zh": "可靠交付所需的常规工作"
+      },
+      "rule": {
+        "en": "Apply relevant project rules, skills and prompts automatically. Perform and verify routine quality work within scope without asking for a checklist. Respect read-only and authorization limits.",
+        "zh": "自动匹配适用的项目规范、技能和提示词，在范围内直接完成并验证必要的专业工作，不逐项询问。遵守只读及授权限制。"
+      }
+    },
+    "proactive-suggestions": {
+      "path": "prompts/proactive-suggestions.md",
+      "when": {
+        "en": "An optional opportunity would help the user",
+        "zh": "存在有价值的可选扩展"
+      },
+      "rule": {
+        "en": "Offer relevant optional improvements with benefits and costs only when useful and allowed by the output format. Never block delivery or implement extras without approval.",
+        "zh": "有价值且输出格式允许时，主动提出可选改进，说明收益和代价。不阻塞交付，未经同意不扩展范围。"
       }
     }
   }

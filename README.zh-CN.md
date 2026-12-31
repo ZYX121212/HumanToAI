@@ -4,7 +4,7 @@
 
 [English](README.md) · [完整示例](examples/export.md#中文示例) · [贡献指南](CONTRIBUTING.md)
 
-31 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
+33 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
 
 ## 接入项目 · 复制给 Codex
 
@@ -26,7 +26,11 @@
 
 单次任务用**快速版**，复杂任务追加**专业版**，项目反复需要的要求选用**长期规则**。
 
-**担心需求没说全？** 给任务加上[主动指出需求遗漏](prompts/missing-requirements.md)，让 AI 说明漏了什么、影响和建议。[查看工程与写作示例](examples/missing-requirements.md)。
+**哪些该问，哪些该直接做？** 关键需求边界由你决定，专业工作由 AI 主动完成，有价值的扩展只提建议。[查看登录与会议记录示例](examples/missing-requirements.md)。
+
+```sh
+python3 tools/build.py --lang zh --level agent missing-requirements professional-completion proactive-suggestions
+```
 
 ## 试试这一条
 
@@ -52,7 +56,9 @@ python3 tools/build.py --level agent --lang zh root-cause dead-paths end-to-end
 
 | 提示词 | 验收问题 |
 |---|---|
-| [主动指出需求遗漏](prompts/missing-requirements.md) | 哪个遗漏的决定会改变结果？ |
+| [明确需求边界](prompts/missing-requirements.md) | 哪项决定确实需要用户做？ |
+| [自动补全专业要求](prompts/professional-completion.md) | 哪些必要工作已主动完成并验证？ |
+| [主动建议潜在需求](prompts/proactive-suggestions.md) | 拒绝这条建议后仍能拿到约定结果吗？ |
 | [先理解再执行](prompts/understand.md) | 其他人能否判断任务何时完成？ |
 | [第一性原理](prompts/first-principles.md) | 什么约束排除了最便宜的方案？ |
 | [独立判断](prompts/independent.md) | 如果我改变偏好，证据还能支持原结论吗？ |

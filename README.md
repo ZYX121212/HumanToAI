@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Worked example](examples/export.md) · [Contribute](CONTRIBUTING.md)
 
-31 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
+33 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
 
 ## Integrate · Paste into Codex
 
@@ -26,7 +26,11 @@ Preserve local edits, skip duplicates and conflicts, and verify a second pass ma
 
 Use **Quick** for a single request, append **Professional** for a more detailed task, or pick **Agent instruction** for a recurring project rule.
 
-**Unsure what to include?** Add [Spot missing requirements](prompts/missing-requirements.md) to your task. Ask for the missing decision, its impact and a recommendation. [See examples](examples/missing-requirements.md).
+**What should the agent decide?** Ask about consequential scope choices, handle routine professional work automatically and offer optional improvements without implementing them. [Login and meeting examples](examples/missing-requirements.md).
+
+```sh
+python3 tools/build.py --level agent missing-requirements professional-completion proactive-suggestions
+```
 
 ## Try one
 
@@ -52,7 +56,9 @@ The tool joins selected instructions in order. Review the result for conflicting
 
 | Prompt | Check |
 |---|---|
-| [Spot missing requirements](prompts/missing-requirements.md) | Which missing decision could change the outcome? |
+| [Discover requirement boundaries](prompts/missing-requirements.md) | Which decision belongs to the user? |
+| [Apply professional standards automatically](prompts/professional-completion.md) | What did the agent actually do and verify without prompting? |
+| [Suggest valuable extensions](prompts/proactive-suggestions.md) | Can I decline this idea and still get the agreed result? |
 | [Understand before acting](prompts/understand.md) | Can someone else tell when the task is done? |
 | [First principles](prompts/first-principles.md) | Which constraint rules out the cheapest option? |
 | [Independent judgment](prompts/independent.md) | Would the recommendation survive a change in my stated preference? |
