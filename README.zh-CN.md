@@ -4,7 +4,7 @@
 
 [English](README.md) · [完整示例](examples/export.md#中文示例) · [贡献指南](CONTRIBUTING.md)
 
-30 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
+31 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
 
 ## 接入项目 · 复制给 Codex
 
@@ -25,6 +25,8 @@
 ## 直接复制 · 选择使用层级
 
 单次任务用**快速版**，复杂任务追加**专业版**，项目反复需要的要求选用**长期规则**。
+
+**担心需求没说全？** 给任务加上[主动指出需求遗漏](prompts/missing-requirements.md)，让 AI 说明漏了什么、影响和建议。[查看工程与写作示例](examples/missing-requirements.md)。
 
 ## 试试这一条
 
@@ -50,6 +52,7 @@ python3 tools/build.py --level agent --lang zh root-cause dead-paths end-to-end
 
 | 提示词 | 验收问题 |
 |---|---|
+| [主动指出需求遗漏](prompts/missing-requirements.md) | 哪个遗漏的决定会改变结果？ |
 | [先理解再执行](prompts/understand.md) | 其他人能否判断任务何时完成？ |
 | [第一性原理](prompts/first-principles.md) | 什么约束排除了最便宜的方案？ |
 | [独立判断](prompts/independent.md) | 如果我改变偏好，证据还能支持原结论吗？ |

@@ -12,6 +12,10 @@ Paste the [starter prompt](README.md) into an agent working in the **target proj
 4. **Merge.** For manual integration use the plain markers in the example. Record the source commit and IDs. Preserve everything outside the section. On update compare the old block against its last accepted version using local history. Keep local additions and customizations. If the base is unknown, markers are ambiguous or edits conflict, leave that section untouched and propose a diff. Never silently drop previous IDs. Use the CLI protocol below for checksummed sections. Never mix formats.
 5. **Verify.** Review the diff and ensure a second identical pass would be empty. Check references and duplicate rules. Report changes, omissions and verification limits. No commit, deployment or permission changes without authorization. For removal preserve manual edits and remove only verified managed content.
 
+### Before a task
+
+Recommend [missing-requirements](prompts/missing-requirements.md) across domains. Check existing context, surface consequential omissions with concrete suggestions, and avoid routine questionnaires. Preserve stricter output formats. Existing projects can merge the agent rule into their instructions or add its ID to the full CLI selection.
+
 ### Engineering defaults
 
 For software projects start with `engineering-lifecycle`. For AI and data projects apply it only to code changes. Add specialist rules only for uncovered needs. Existing installations are unchanged until updated. With the CLI, keep all previously accepted IDs when adding the new one. Installation only edits instructions.
@@ -40,6 +44,10 @@ Add `--apply` after reviewing a preview. Removal leaves the file and may leave b
 3. **适配**。用项目语言编写短规则，绑定真实路径、命令和限制，长流程按需读取。只改指定的规范文件，默认 AGENTS.md。其他工具先确认实际入口。
 4. **合并**。手工适配用[示例](examples/integration.md)中的普通标记，记录来源提交及 ID。保留区块外内容。更新前从本地历史找上次接受的版本，保留后续定制。基线未知、标记异常或有冲突时保留原文并提出差异建议。不要静默删除旧 ID。带摘要的区块使用上面的 CLI 格式，两种格式不要混用。
 5. **验证**。检查差异、引用、重复项，再运行一次应没有变化。报告选用理由、跳过项与验证边界。未经授权不提交、不发布、不改权限。卸载时只删除确认由工具管理的内容，保留自定义修改。
+
+### 任务开始前
+
+跨领域默认推荐[主动指出需求遗漏](prompts/missing-requirements.md)。先查已有信息，有重要遗漏时明确说明影响并给出建议，避免例行盘问。保留用户指定的严格输出格式。已接入的项目可合并这条长期规则，或在命令行的完整 ID 列表中追加该项。
 
 ### 工程默认项
 

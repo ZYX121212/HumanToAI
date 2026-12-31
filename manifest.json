@@ -1,50 +1,59 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "profiles": {
     "general": [
+      "missing-requirements",
       "understand",
       "honest-status"
     ],
     "frontend": [
+      "missing-requirements",
       "engineering-lifecycle",
       "dead-paths",
       "end-to-end"
     ],
     "backend": [
+      "missing-requirements",
       "engineering-lifecycle",
       "architecture",
       "production",
       "dead-paths"
     ],
     "fullstack": [
+      "missing-requirements",
       "engineering-lifecycle",
       "architecture",
       "end-to-end",
       "dead-code"
     ],
     "mobile": [
+      "missing-requirements",
       "engineering-lifecycle",
       "dead-paths",
       "performance",
       "end-to-end"
     ],
     "ai": [
+      "missing-requirements",
       "engineering-lifecycle",
       "evidence",
       "performance",
       "challenge"
     ],
     "data": [
+      "missing-requirements",
       "engineering-lifecycle",
       "evidence",
       "coverage"
     ],
     "research": [
+      "missing-requirements",
       "evidence",
       "independent",
       "challenge"
     ],
     "engineering": [
+      "missing-requirements",
       "engineering-lifecycle"
     ],
     "repository-audit": [
@@ -381,6 +390,17 @@
       "rule": {
         "en": "For code changes verify production wiring and reachability, remove confirmed in-scope dead, temporary or replaced code, preserve useful tests and compatibility, then rebuild and retest. Report gaps. Deployment requires authorization.",
         "zh": "改动代码时验证正式接入与可达性，只清理范围内确认无用的死代码、临时残留和旧实现，保留有效测试与兼容能力，随后重新构建、复测并说明缺口。部署须有授权。"
+      }
+    },
+    "missing-requirements": {
+      "path": "prompts/missing-requirements.md",
+      "when": {
+        "en": "A request may omit decisions that change the outcome",
+        "zh": "任务可能漏掉影响结果的关键决定"
+      },
+      "rule": {
+        "en": "Check context first. Explicitly flag material omissions with their impact and a concrete recommendation. Ask only about unresolved decisions that affect the outcome or require authorization. State safe assumptions and continue independent work. Keep optional ideas out of scope. If the request is complete, proceed directly.",
+        "zh": "接到任务先核对上下文。主动向用户指出重要遗漏，逐项说明影响和具体建议。只追问仍会改变结果或需要授权的决定。说明安全假设并继续独立工作。可选建议不擅自执行，没有重要遗漏就直接推进。"
       }
     }
   }
