@@ -12,6 +12,12 @@ Paste the [starter prompt](README.md) into an agent working in the **target proj
 4. **Merge.** For manual integration use the plain markers in the example. Record the source commit and IDs. Preserve everything outside the section. On update compare the old block against its last accepted version using local history. Keep local additions and customizations. If the base is unknown, markers are ambiguous or edits conflict, leave that section untouched and propose a diff. Never silently drop previous IDs. Use the CLI protocol below for checksummed sections. Never mix formats.
 5. **Verify.** Review the diff and ensure a second identical pass would be empty. Check references and duplicate rules. Report changes, omissions and verification limits. No commit, deployment or permission changes without authorization. For removal preserve manual edits and remove only verified managed content.
 
+### Engineering defaults
+
+For software projects start with `engineering-lifecycle`. For AI and data projects apply it only to code changes. Add specialist rules only for uncovered needs. Existing installations are unchanged until updated. With the CLI, keep all previously accepted IDs when adding the new one. Installation only edits instructions.
+
+Use `repository-audit` only on explicit request. Run its prompts as a separate read-only task. Scope remediation separately.
+
 ## Optional offline CLI
 
 Use a reviewed local checkout with Python 3.9+. The CLI handles exact catalog rules. The agent handles semantic selection and project-specific wording. Preview first. Always pass the **full desired list** on update, since it replaces the managed selection. Use the same language as before.
@@ -34,6 +40,12 @@ Add `--apply` after reviewing a preview. Removal leaves the file and may leave b
 3. **适配**。用项目语言编写短规则，绑定真实路径、命令和限制，长流程按需读取。只改指定的规范文件，默认 AGENTS.md。其他工具先确认实际入口。
 4. **合并**。手工适配用[示例](examples/integration.md)中的普通标记，记录来源提交及 ID。保留区块外内容。更新前从本地历史找上次接受的版本，保留后续定制。基线未知、标记异常或有冲突时保留原文并提出差异建议。不要静默删除旧 ID。带摘要的区块使用上面的 CLI 格式，两种格式不要混用。
 5. **验证**。检查差异、引用、重复项，再运行一次应没有变化。报告选用理由、跳过项与验证边界。未经授权不提交、不发布、不改权限。卸载时只删除确认由工具管理的内容，保留自定义修改。
+
+### 工程默认项
+
+软件项目默认推荐 `engineering-lifecycle`。AI 和数据项目只在改动代码时适用。已有等效规范或存在冲突时跳过，专项规则按缺口补充。已接入的项目需主动更新，使用命令行工具时保留之前接受的全部 ID。接入动作只修改规范，不会自动清理源码。
+
+仅在明确要求时单独使用 `repository-audit` 组合，只读检查全仓，不混入删除或修改指令。整改另行明确范围。
 
 可选离线工具使用 Python 3.9+，在审阅过的本库目录运行。先预览，确认后追加 `--apply`。更新必须传入**完整目标列表**。工具只合并原版规则，项目判断、语义去重和定制由 Agent 完成。自定义内容放在区块外。摘要只用于检测编辑，换行变化也会触发保护。卸载会留下原文件和可能的空行。
 

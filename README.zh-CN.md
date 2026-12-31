@@ -4,7 +4,7 @@
 
 [English](README.md) · [完整示例](examples/export.md#中文示例) · [贡献指南](CONTRIBUTING.md)
 
-20 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
+30 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
 
 ## 接入项目 · 复制给 Codex
 
@@ -75,6 +75,28 @@ python3 tools/build.py --level agent --lang zh root-cause dead-paths end-to-end
 | [独立代码审查](prompts/review.md) | 每个缺陷都能按报告复现吗？ |
 | [需求完整性](prompts/coverage.md) | 每个原始约束都有对应检查吗？ |
 | [持续自主执行](prompts/continue.md) | 约定范围内还有值得执行的工作吗？ |
+
+### 工程收尾与全仓审计
+
+日常开发用[工程生命周期](prompts/engineering-lifecycle.md)检查正式接入、清理和复测。检查全仓时单独使用[只读审计](prompts/technical-debt-audit.md)，确认发现后再指定整改范围。
+
+```sh
+python3 tools/build.py --lang zh --level pro engineering-lifecycle
+python3 tools/build.py --lang zh --level pro technical-debt-audit duplicate-audit
+```
+
+| 提示词 | 验收问题 |
+|---|---|
+| [正式业务接入](prompts/production-integration.md) | 正常请求实际走哪套实现？ |
+| [开发残留清理](prompts/development-cleanup.md) | 哪些临时产物可能进入正式包？ |
+| [旧代码退役](prompts/legacy-retirement.md) | 受支持客户端和回滚版本还能读取已有数据吗？ |
+| [模拟实现隔离](prompts/mock-isolation.md) | 正式版本会把样例当作真实结果吗？ |
+| [无用依赖清理](prompts/dependency-cleanup.md) | 全新安装能构建所有受影响变体吗？ |
+| [重复实现审查](prompts/duplicate-audit.md) | 哪些看似重复的实现承担不同保证？ |
+| [全项目技术债审计](prompts/technical-debt-audit.md) | 每个候选删除项有哪些证据？ |
+| [正式版本就绪检查](prompts/release-readiness.md) | 有哪些证据能确定被验收的产物版本？ |
+| [清理后回归验证](prompts/post-cleanup.md) | 哪些检查在清理后的最终版本上运行过？ |
+| [工程生命周期](prompts/engineering-lifecycle.md) | 清理后的最终构建确实走新路径吗？ |
 
 ## 验证与许可
 

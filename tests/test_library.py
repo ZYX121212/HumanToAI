@@ -64,3 +64,26 @@ class LibraryTests(unittest.TestCase):
             target.rename(other)
             target.symlink_to(other)
             run('--remove','--apply',success=False)
+
+    def test_engineering_modes(self):
+        profiles = json.loads((ROOT/'manifest.json').read_text())['profiles']
+        daily = 'engineering-lifecycle'
+        audit = profiles['repository-audit']
+        self.assertEqual(audit, ['technical-debt-audit', 'duplicate-audit'])
+        for name in ('engineering','frontend','backend','mobile','fullstack','ai','data'):
+            self.assertEqual(profiles[name].count(daily), 1)
+            self.assertFalse(set(profiles[name]).intersection(audit))
+        for lang, readonly in [('en','read-only'), ('zh','只读')]:
+            report = tool('build.py', '--lang', lang, '--level', 'pro', *audit)
+            self.assertTrue(all(readonly in p for p in report.strip().split('\n\n')))
+            with tempfile.TemporaryDirectory() as project:
+                doc = Path(project)/'AGENTS.md'
+                doc.write_text('Local policy\n')
+                args = ['integrate.py', project, '--lang', lang, '--apply', '--ids', 'dead-code']
+                tool(*args)
+                tool(*args, daily)
+                self.assertEqual(tool(*args, daily).strip(), 'No changes.')
+                self.assertTrue(doc.read_text().startswith('Local policy\n'))
+                for key in ('dead-code', daily):
+                    rule = tool('build.py', '--lang', lang, '--level', 'agent', key).strip()
+                    self.assertIn(rule, doc.read_text())

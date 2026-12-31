@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Worked example](examples/export.md) · [Contribute](CONTRIBUTING.md)
 
-20 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
+30 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
 
 ## Integrate · Paste into Codex
 
@@ -75,6 +75,28 @@ The tool joins selected instructions in order. Review the result for conflicting
 | [Independent code review](prompts/review.md) | Can each defect be reproduced from the report? |
 | [Requirement coverage](prompts/coverage.md) | Does every original constraint have a check? |
 | [Continuous execution](prompts/continue.md) | Is there useful work left within the agreed scope? |
+
+### Engineering lifecycle and cleanup
+
+For daily work use [Engineering lifecycle](prompts/engineering-lifecycle.md) to check production wiring, cleanup and retesting. Request a separate [read-only audit](prompts/technical-debt-audit.md) for repository-wide findings.
+
+```sh
+python3 tools/build.py --level pro engineering-lifecycle
+python3 tools/build.py --level pro technical-debt-audit duplicate-audit
+```
+
+| Prompt | Check |
+|---|---|
+| [Production integration](prompts/production-integration.md) | Which implementation handles a normal request? |
+| [Development cleanup](prompts/development-cleanup.md) | Which temporary artifacts could ship? |
+| [Legacy code retirement](prompts/legacy-retirement.md) | Can supported clients and rollback builds still read existing data? |
+| [Mock isolation](prompts/mock-isolation.md) | Can a release return fixture data as a real result? |
+| [Dependency cleanup](prompts/dependency-cleanup.md) | Does a fresh install build all affected variants? |
+| [Duplicate implementation audit](prompts/duplicate-audit.md) | Which apparent duplicates enforce different guarantees? |
+| [Technical debt audit](prompts/technical-debt-audit.md) | What evidence supports each removal candidate? |
+| [Release readiness](prompts/release-readiness.md) | What evidence identifies the exact artifact reviewed? |
+| [Post-cleanup regression](prompts/post-cleanup.md) | Which checks ran on the final cleaned revision? |
+| [Engineering lifecycle](prompts/engineering-lifecycle.md) | Does the final build exercise the new path after cleanup? |
 
 ## Evidence and license
 

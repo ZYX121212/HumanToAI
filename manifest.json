@@ -1,35 +1,41 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "profiles": {
     "general": [
       "understand",
       "honest-status"
     ],
     "frontend": [
+      "engineering-lifecycle",
       "dead-paths",
       "end-to-end"
     ],
     "backend": [
+      "engineering-lifecycle",
       "architecture",
       "production",
       "dead-paths"
     ],
     "fullstack": [
+      "engineering-lifecycle",
       "architecture",
       "end-to-end",
       "dead-code"
     ],
     "mobile": [
+      "engineering-lifecycle",
       "dead-paths",
       "performance",
       "end-to-end"
     ],
     "ai": [
+      "engineering-lifecycle",
       "evidence",
       "performance",
       "challenge"
     ],
     "data": [
+      "engineering-lifecycle",
       "evidence",
       "coverage"
     ],
@@ -37,6 +43,13 @@
       "evidence",
       "independent",
       "challenge"
+    ],
+    "engineering": [
+      "engineering-lifecycle"
+    ],
+    "repository-audit": [
+      "technical-debt-audit",
+      "duplicate-audit"
     ]
   },
   "prompts": {
@@ -258,6 +271,116 @@
       "rule": {
         "en": "Continue useful work within scope and stop at permission boundaries.",
         "zh": "在范围内继续有价值的工作，遇到授权边界停止。"
+      }
+    },
+    "production-integration": {
+      "path": "prompts/production-integration.md",
+      "when": {
+        "en": "Tests pass in isolation",
+        "zh": "测试通过但尚未接入"
+      },
+      "rule": {
+        "en": "Verify tested changes through the production entry point without test overrides. Treat deployment as a separate permission.",
+        "zh": "关闭测试覆盖，从正式入口验证改动。部署需另有授权。"
+      }
+    },
+    "development-cleanup": {
+      "path": "prompts/development-cleanup.md",
+      "when": {
+        "en": "Temporary artifacts in a change",
+        "zh": "开发过程中产生临时产物"
+      },
+      "rule": {
+        "en": "Remove only verified temporary artifacts from this change. Keep useful tests, fixtures and diagnostics.",
+        "zh": "只清理本次确认废弃的临时产物，保留有效测试、夹具和诊断。"
+      }
+    },
+    "legacy-retirement": {
+      "path": "prompts/legacy-retirement.md",
+      "when": {
+        "en": "A replacement is ready",
+        "zh": "新实现准备替代旧实现"
+      },
+      "rule": {
+        "en": "Retire replaced code only after verifying callers, migration, compatibility and rollback.",
+        "zh": "核实调用方、迁移、兼容性和回滚后，才移除被替代的实现。"
+      }
+    },
+    "mock-isolation": {
+      "path": "prompts/mock-isolation.md",
+      "when": {
+        "en": "Test doubles and real adapters coexist",
+        "zh": "模拟与真实适配器共存"
+      },
+      "rule": {
+        "en": "Keep mocks out of production paths and verify failure behavior without live credentials.",
+        "zh": "隔离正式路径与模拟实现，不使用生产凭据验证失败行为。"
+      }
+    },
+    "dependency-cleanup": {
+      "path": "prompts/dependency-cleanup.md",
+      "when": {
+        "en": "Suspected unused packages",
+        "zh": "疑似无用依赖"
+      },
+      "rule": {
+        "en": "Check indirect and build-time use before dependency removal. Verify lockfile changes and clean builds.",
+        "zh": "移除依赖前核实间接与构建期用途，检查锁文件和干净构建。"
+      }
+    },
+    "duplicate-audit": {
+      "path": "prompts/duplicate-audit.md",
+      "when": {
+        "en": "Overlapping behavior",
+        "zh": "多套逻辑行为重叠"
+      },
+      "rule": {
+        "en": "During duplicate audits compare contracts and side effects before recommending consolidation. Report only.",
+        "zh": "重复审查先比较契约和副作用，再提出合并建议，只报告不修改。"
+      }
+    },
+    "technical-debt-audit": {
+      "path": "prompts/technical-debt-audit.md",
+      "when": {
+        "en": "Explicit repository-wide audit",
+        "zh": "明确要求全仓审计"
+      },
+      "rule": {
+        "en": "Only on explicit request audit the whole project read-only. Separate proven debt, suspects and coverage gaps.",
+        "zh": "仅在明确要求时只读审计全项目，区分已确认技术债、疑点与覆盖缺口。"
+      }
+    },
+    "release-readiness": {
+      "path": "prompts/release-readiness.md",
+      "when": {
+        "en": "Release candidate review",
+        "zh": "发布候选验收"
+      },
+      "rule": {
+        "en": "Tie release checks to a specific artifact. Readiness never grants deployment permission.",
+        "zh": "正式验收绑定具体产物。通过就绪检查不代表获准部署。"
+      }
+    },
+    "post-cleanup": {
+      "path": "prompts/post-cleanup.md",
+      "when": {
+        "en": "Code or configuration was removed",
+        "zh": "代码或配置删除后"
+      },
+      "rule": {
+        "en": "Rebuild and retest affected paths after cleanup. Distinguish earlier results from final verification.",
+        "zh": "清理后重新构建并复测受影响路径，区分清理前结果和最终验证。"
+      }
+    },
+    "engineering-lifecycle": {
+      "path": "prompts/engineering-lifecycle.md",
+      "when": {
+        "en": "Feature, fix or refactor",
+        "zh": "功能开发、修复或重构"
+      },
+      "rule": {
+        "en": "For code changes verify production wiring and reachability, remove confirmed in-scope dead, temporary or replaced code, preserve useful tests and compatibility, then rebuild and retest. Report gaps. Deployment requires authorization.",
+        "zh": "改动代码时验证正式接入与可达性，只清理范围内确认无用的死代码、临时残留和旧实现，保留有效测试与兼容能力，随后重新构建、复测并说明缺口。部署须有授权。"
       }
     }
   }
