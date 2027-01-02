@@ -28,7 +28,7 @@
 
 **哪些该问，哪些该直接做？** 关键需求边界由你决定，专业工作由 AI 主动完成，有价值的扩展只提建议。[查看登录与会议记录示例](examples/missing-requirements.md)。
 
-**交付前必查**。复盘实际操作和反复纠正的问题，在授权范围内当次[更新项目 Skill](prompts/workflow-to-skill.md)，把检查放到上次出错的步骤。
+**持续维护项目 Skill**。首次确认就[记录项目开发要求](prompts/workflow-to-skill.md)，变更或取消时当次同步，每次交付前复查可复用经验和失效规则。
 
 ```sh
 python3 tools/build.py --lang zh --level agent missing-requirements professional-completion proactive-suggestions workflow-to-skill
@@ -61,7 +61,7 @@ python3 tools/build.py --level agent --lang zh root-cause dead-paths end-to-end
 | [明确需求边界](prompts/missing-requirements.md) | 哪项决定确实需要用户做？ |
 | [自动补全专业要求](prompts/professional-completion.md) | 哪些必要工作已主动完成并验证？ |
 | [主动建议潜在需求](prompts/proactive-suggestions.md) | 拒绝这条建议后仍能拿到约定结果吗？ |
-| [将可复用流程和反复纠正的问题写入项目 Skill](prompts/workflow-to-skill.md) | 下次只看 Skill，能否发现上次的错误并验证结果？ |
+| [持续维护项目开发要求和实践](prompts/workflow-to-skill.md) | 下次开发能否按最新要求操作并发现曾经的错误？ |
 | [先理解再执行](prompts/understand.md) | 其他人能否判断任务何时完成？ |
 | [第一性原理](prompts/first-principles.md) | 什么约束排除了最便宜的方案？ |
 | [独立判断](prompts/independent.md) | 如果我改变偏好，证据还能支持原结论吗？ |

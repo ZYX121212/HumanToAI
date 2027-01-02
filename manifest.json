@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "profiles": {
     "general": [
       "missing-requirements",
@@ -455,12 +455,12 @@
     "workflow-to-skill": {
       "path": "prompts/workflow-to-skill.md",
       "when": {
-        "en": "Before delivery, check for reusable workflows and recurring corrections",
-        "zh": "交付前检查可复用流程和反复纠正的问题"
+        "en": "At task start, when requirements change and before every delivery",
+        "zh": "每次开工、开发要求变更时和交付前"
       },
       "rule": {
-        "en": "Before every delivery, review reusable workflows and recurring corrections from both the user and your own retries. When authorized, update the relevant project Skill in the same task, creating one only for an uncovered workflow. Specify triggers, steps, pitfalls, recovery and acceptance checks. Replay the original case to verify the fix. Exclude secrets and one-off exceptions. In read-only or out-of-scope work, only report the gap.",
-        "zh": "每次交付前必须复盘可复用的操作流程、用户反复纠正的问题和自己多次返工的步骤。在授权范围内当次更新项目内对应的 Skill，仅在流程未覆盖时新建。写清触发条件、操作步骤、易错点、恢复方法和验收标准，用原案例回放验证。排除敏感信息和一次性例外。只读或超出授权时仅报告缺口。"
+        "en": "At the start of every task, check the relevant project Skills against current requirements. Track every confirmed project development requirement from its first mention. Within scope, update the matching Skill in the same task as requirements are added, changed or withdrawn. Replace superseded guidance, preserve valid constraints and create a Skill only for a distinct uncovered workflow. Before each delivery, review architecture decisions, feature workflows, module calls and integration, verified performance methods, testing, deployment, release and troubleshooting. Turn reusable work, recurring corrections and retries into checks where errors occur. Record triggers, steps, recovery and acceptance criteria. Replay failure and normal cases safely and report gaps. Exclude secrets and one-off exceptions. For read-only or unauthorized changes, report gaps only.",
+        "zh": "每次开工先核对相关项目 Skill 与现行要求。所有已确认的项目开发要求首次提出就要记录，新增、变更或取消时，在授权范围内当次同步到对应 Skill。替换失效指引，保留有效约束，仅为未覆盖的独立流程新建 Skill。每次交付前复查架构决策、功能开发流程、模块调用与接入、已验证的性能优化方法、测试、部署、发布和排障经验。把可复用做法、反复纠正和返工经验写成易错步骤的检查项，注明触发条件、操作、恢复方法和验收标准。安全回放失败与正常案例，说明未验项。排除敏感信息和一次性例外。只读或超出授权时仅报告缺口。"
       }
     }
   }

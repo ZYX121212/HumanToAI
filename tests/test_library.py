@@ -107,3 +107,29 @@ class LibraryTests(unittest.TestCase):
                 for key in rules:
                     rule = tool('build.py', '--lang', lang, '--level', 'agent', key).strip()
                     self.assertEqual(doc.count(rule), 1)
+
+    def test_skill_maintenance_survives_upgrade(self):
+        import hashlib
+        key = 'workflow-to-skill'
+        for lang, cues in [('en', ('first mention', 'withdrawn', 'Before each delivery', 'read-only')),
+                           ('zh', ('首次提出', '取消', '每次交付前', '只读'))]:
+            with self.subTest(lang=lang), tempfile.TemporaryDirectory() as directory:
+                doc = Path(directory)/'AGENTS.md'
+                payload = f'<!-- ZYX121212/HumanToAI v0.6.0 {lang} review,{key} -->\n- Previous review\n- Previous Skill rule\n'
+                digest = hashlib.sha256(payload.encode()).hexdigest()
+                original = f'Local policy\n<!-- HumanToAI:begin sha256={digest} -->\n{payload}<!-- HumanToAI:end -->\nLocal notes\n'
+                doc.write_text(original)
+                args = ['integrate.py', directory, '--lang', lang, '--ids', 'review', key]
+                tool(*args)
+                self.assertEqual(doc.read_text(), original)
+                tool(*args, '--apply')
+                updated = doc.read_text()
+                self.assertTrue(updated.startswith('Local policy\n'))
+                self.assertTrue(updated.endswith('Local notes\n'))
+                self.assertNotIn('Previous Skill rule', updated)
+                for prompt in ('review', key):
+                    rule = tool('build.py', '--lang', lang, '--level', 'agent', prompt).strip()
+                    self.assertEqual(updated.count(rule), 1)
+                for cue in cues:
+                    self.assertIn(cue, updated)
+                self.assertEqual(tool(*args, '--apply').strip(), 'No changes.')

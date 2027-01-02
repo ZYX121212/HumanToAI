@@ -28,7 +28,7 @@ Use **Quick** for a single request, append **Professional** for a more detailed 
 
 **What should the agent decide?** Ask about consequential scope choices, handle routine professional work automatically and offer optional improvements without implementing them. [Login and meeting examples](examples/missing-requirements.md).
 
-**Required before delivery** — Review recurring corrections and [update project Skills](prompts/workflow-to-skill.md) within scope so the next run can catch the same mistake.
+**Keep project Skills current** — [Record each confirmed requirement](prompts/workflow-to-skill.md) when first agreed, revise it when decisions change and review reusable practices before every delivery.
 
 ```sh
 python3 tools/build.py --level agent missing-requirements professional-completion proactive-suggestions workflow-to-skill
@@ -61,7 +61,7 @@ The tool joins selected instructions in order. Review the result for conflicting
 | [Discover requirement boundaries](prompts/missing-requirements.md) | Which decision belongs to the user? |
 | [Apply professional standards automatically](prompts/professional-completion.md) | What did the agent actually do and verify without prompting? |
 | [Suggest valuable extensions](prompts/proactive-suggestions.md) | Can I decline this idea and still get the agreed result? |
-| [Turn recurring work into project Skills](prompts/workflow-to-skill.md) | Can someone using the Skill alone catch the previous mistake and verify the result? |
+| [Maintain project Skills](prompts/workflow-to-skill.md) | Can the next developer follow the latest requirements and catch earlier mistakes? |
 | [Understand before acting](prompts/understand.md) | Can someone else tell when the task is done? |
 | [First principles](prompts/first-principles.md) | Which constraint rules out the cheapest option? |
 | [Independent judgment](prompts/independent.md) | Would the recommendation survive a change in my stated preference? |
