@@ -133,3 +133,11 @@ class LibraryTests(unittest.TestCase):
                 for cue in cues:
                     self.assertIn(cue, updated)
                 self.assertEqual(tool(*args, '--apply').strip(), 'No changes.')
+
+    def test_project_skill_directory(self):
+        for lang, root, name in [('en', 'project root', '<skill-name>'), ('zh', '项目根目录', '<技能名>')]:
+            for level in ('quick', 'pro', 'agent'):
+                with self.subTest(lang=lang, level=level):
+                    result = tool('build.py', '--lang', lang, '--level', level, 'workflow-to-skill')
+                    self.assertIn(root, result)
+                    self.assertEqual(result.count(f'.agents/skills/{name}/SKILL.md'), 1)

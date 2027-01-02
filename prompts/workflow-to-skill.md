@@ -5,7 +5,7 @@
 ## English · Quick
 
 ```text
-Start each task by checking the project's Skills. Capture every confirmed project requirement the first time it comes up. Within scope, revise or retire it as decisions change. Before every delivery, review reusable steps, repeated corrections and rework. In read-only work, report gaps only.
+For development, create .agents/skills/ at the project root if missing and authorized. Reuse it and store each Skill at .agents/skills/<skill-name>/SKILL.md by default. Start each task by checking the project's Skills. Capture every confirmed project requirement the first time it comes up. Within scope, revise or retire it as decisions change. Before every delivery, review reusable steps, repeated corrections and rework. In read-only work, report gaps only.
 ```
 
 **Check** — Can the next developer follow the current requirement, catch the old failure and verify success without reading the conversation?
@@ -23,12 +23,12 @@ Start each task by checking the project's Skills. Capture every confirmed projec
 
 **Agent instruction**
 
-> At the start of every task, check the relevant project Skills against current requirements. Track every confirmed project development requirement from its first mention. Within scope, update the matching Skill in the same task as requirements are added, changed or withdrawn. Replace superseded guidance, preserve valid constraints and create a Skill only for a distinct uncovered workflow. Before each delivery, review architecture decisions, feature workflows, module calls and integration, verified performance methods, testing, deployment, release and troubleshooting. Turn reusable work, recurring corrections and retries into checks where errors occur. Record triggers, steps, recovery and acceptance criteria. Replay failure and normal cases safely and report gaps. Exclude secrets and one-off exceptions. For read-only or unauthorized changes, report gaps only.
+> For development, create .agents/skills/ at the project root if missing and authorized. Reuse it and store each Skill at .agents/skills/<skill-name>/SKILL.md by default. At the start of every task, check the relevant project Skills against current requirements. Track every confirmed project development requirement from its first mention. Within scope, update the matching Skill in the same task as requirements are added, changed or withdrawn. Replace superseded guidance, preserve valid constraints and create a Skill only for a distinct uncovered workflow. Before each delivery, review architecture decisions, feature workflows, module calls and integration, verified performance methods, testing, deployment, release and troubleshooting. Turn reusable work, recurring corrections and retries into checks where errors occur. Record triggers, steps, recovery and acceptance criteria. Replay failure and normal cases safely and report gaps. Exclude secrets and one-off exceptions. For read-only or unauthorized changes, report gaps only.
 
 ## 中文 · 快速使用
 
 ```text
-每次开工先查项目 Skill。项目开发要求一经确认就记入对应 Skill，后续修改或取消时在授权范围内当次更新。每次交付前复盘可复用步骤、反复纠正和返工，检查旧规则是否仍适用。只读时仅报告缺口。
+开发时默认在项目根目录创建 .agents/skills/，已有则复用，每个 Skill 存放在 .agents/skills/<技能名>/SKILL.md。仅在有写入授权时创建。每次开工先查项目 Skill。项目开发要求一经确认就记入对应 Skill，后续修改或取消时在授权范围内当次更新。每次交付前复盘可复用步骤、反复纠正和返工，检查旧规则是否仍适用。只读时仅报告缺口。
 ```
 
 **验收** — 下次开发只看 Skill，能否按最新要求操作、发现曾经的错误并验证结果？
@@ -46,4 +46,4 @@ Start each task by checking the project's Skills. Capture every confirmed projec
 
 **长期规则**
 
-> 每次开工先核对相关项目 Skill 与现行要求。所有已确认的项目开发要求首次提出就要记录，新增、变更或取消时，在授权范围内当次同步到对应 Skill。替换失效指引，保留有效约束，仅为未覆盖的独立流程新建 Skill。每次交付前复查架构决策、功能开发流程、模块调用与接入、已验证的性能优化方法、测试、部署、发布和排障经验。把可复用做法、反复纠正和返工经验写成易错步骤的检查项，注明触发条件、操作、恢复方法和验收标准。安全回放失败与正常案例，说明未验项。排除敏感信息和一次性例外。只读或超出授权时仅报告缺口。
+> 开发时默认在项目根目录创建 .agents/skills/，已有则复用，每个 Skill 存放在 .agents/skills/<技能名>/SKILL.md。仅在有写入授权时创建。每次开工先核对相关项目 Skill 与现行要求。所有已确认的项目开发要求首次提出就要记录，新增、变更或取消时，在授权范围内当次同步到对应 Skill。替换失效指引，保留有效约束，仅为未覆盖的独立流程新建 Skill。每次交付前复查架构决策、功能开发流程、模块调用与接入、已验证的性能优化方法、测试、部署、发布和排障经验。把可复用做法、反复纠正和返工经验写成易错步骤的检查项，注明触发条件、操作、恢复方法和验收标准。安全回放失败与正常案例，说明未验项。排除敏感信息和一次性例外。只读或超出授权时仅报告缺口。

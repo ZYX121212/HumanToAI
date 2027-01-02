@@ -19,9 +19,9 @@ For ordinary tasks recommend four distinct behaviors, skipping existing equivale
 - [Boundaries](prompts/missing-requirements.md) — Check the project first. Ask only if a consequential choice remains open, with a recommendation.
 - [Professional work](prompts/professional-completion.md) — Use applicable skills and checks automatically within scope. Do not ask whether to test or handle errors.
 - [Optional ideas](prompts/proactive-suggestions.md) — Explain the benefit and cost when useful. Keep extras out of the implementation until approved.
-- [Keep project Skills current](prompts/workflow-to-skill.md) from the first confirmed requirement. Check at task start, revise on changes or withdrawal and verify before each delivery.
+- [Keep project Skills current](prompts/workflow-to-skill.md) from the first confirmed requirement. Check at task start, revise on changes or withdrawal and verify before each delivery. For authorized development, create or reuse `.agents/skills/` at the project root and use `.agents/skills/<skill-name>/SKILL.md` by default. Read-only tasks create nothing.
 
-Existing installations do not auto-update. For 0.6.0, refresh the existing `workflow-to-skill` rule in place using the merge procedure above. Preserve all accepted IDs and local edits. Verify that a changed requirement replaces the old guidance and a second pass adds nothing.
+Existing installations do not auto-update. For 0.6.0 or 0.7.0, refresh the existing `workflow-to-skill` rule in place using the merge procedure above. Preserve all accepted IDs and local edits. Verify that a changed requirement replaces the old guidance and a second pass adds nothing.
 
 For upgrades from 0.5.0 or earlier, retain accepted IDs and add `workflow-to-skill` where applicable. Installation only adds the rule. Future tasks use the project's own Skill directory and permissions.
 
@@ -63,9 +63,9 @@ Add `--apply` after reviewing a preview. Removal leaves the file and may leave b
 - [明确需求边界](prompts/missing-requirements.md)。先查项目，只追问无法推断的关键决定，并给出推荐方案。
 - [自动补全专业要求](prompts/professional-completion.md)。在范围内自动匹配技能和检查，直接完成必要工作，不询问要不要测试或处理异常。
 - [主动建议潜在需求](prompts/proactive-suggestions.md)。有价值时说明扩展的收益和代价，未获同意不实现。
-- [持续维护项目 Skill](prompts/workflow-to-skill.md)。首次确认即记录开发要求，每次开工核对，变更或取消时同步，交付前复查验证。
+- [持续维护项目 Skill](prompts/workflow-to-skill.md)。首次确认即记录开发要求，每次开工核对，变更或取消时同步，交付前复查验证。 开发时默认在项目根目录创建或复用 `.agents/skills/`，每项写入 `.agents/skills/<技能名>/SKILL.md`。只读时不创建。
 
-已接入项目不会自动拉取新版。从 0.6.0 升级时，按上面的合并流程原位更新 `workflow-to-skill`，保留全部已选 ID 和本地定制。验证要求变更后旧指引被替换，重复执行不新增条目。
+已接入项目不会自动拉取新版。从 0.6.0 或 0.7.0 升级时，按上面的合并流程原位更新 `workflow-to-skill`，保留全部已选 ID 和本地定制。验证要求变更后旧指引被替换，重复执行不新增条目。
 
 从 0.5.0 或更早版本升级时，保留已有 ID，按适用范围追加 `workflow-to-skill`。安装时只写规则。后续任务按项目自己的 Skill 目录和权限执行。
 

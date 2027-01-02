@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "profiles": {
     "general": [
       "missing-requirements",
@@ -459,8 +459,8 @@
         "zh": "每次开工、开发要求变更时和交付前"
       },
       "rule": {
-        "en": "At the start of every task, check the relevant project Skills against current requirements. Track every confirmed project development requirement from its first mention. Within scope, update the matching Skill in the same task as requirements are added, changed or withdrawn. Replace superseded guidance, preserve valid constraints and create a Skill only for a distinct uncovered workflow. Before each delivery, review architecture decisions, feature workflows, module calls and integration, verified performance methods, testing, deployment, release and troubleshooting. Turn reusable work, recurring corrections and retries into checks where errors occur. Record triggers, steps, recovery and acceptance criteria. Replay failure and normal cases safely and report gaps. Exclude secrets and one-off exceptions. For read-only or unauthorized changes, report gaps only.",
-        "zh": "每次开工先核对相关项目 Skill 与现行要求。所有已确认的项目开发要求首次提出就要记录，新增、变更或取消时，在授权范围内当次同步到对应 Skill。替换失效指引，保留有效约束，仅为未覆盖的独立流程新建 Skill。每次交付前复查架构决策、功能开发流程、模块调用与接入、已验证的性能优化方法、测试、部署、发布和排障经验。把可复用做法、反复纠正和返工经验写成易错步骤的检查项，注明触发条件、操作、恢复方法和验收标准。安全回放失败与正常案例，说明未验项。排除敏感信息和一次性例外。只读或超出授权时仅报告缺口。"
+        "en": "For development, create .agents/skills/ at the project root if missing and authorized. Reuse it and store each Skill at .agents/skills/<skill-name>/SKILL.md by default. At the start of every task, check the relevant project Skills against current requirements. Track every confirmed project development requirement from its first mention. Within scope, update the matching Skill in the same task as requirements are added, changed or withdrawn. Replace superseded guidance, preserve valid constraints and create a Skill only for a distinct uncovered workflow. Before each delivery, review architecture decisions, feature workflows, module calls and integration, verified performance methods, testing, deployment, release and troubleshooting. Turn reusable work, recurring corrections and retries into checks where errors occur. Record triggers, steps, recovery and acceptance criteria. Replay failure and normal cases safely and report gaps. Exclude secrets and one-off exceptions. For read-only or unauthorized changes, report gaps only.",
+        "zh": "开发时默认在项目根目录创建 .agents/skills/，已有则复用，每个 Skill 存放在 .agents/skills/<技能名>/SKILL.md。仅在有写入授权时创建。每次开工先核对相关项目 Skill 与现行要求。所有已确认的项目开发要求首次提出就要记录，新增、变更或取消时，在授权范围内当次同步到对应 Skill。替换失效指引，保留有效约束，仅为未覆盖的独立流程新建 Skill。每次交付前复查架构决策、功能开发流程、模块调用与接入、已验证的性能优化方法、测试、部署、发布和排障经验。把可复用做法、反复纠正和返工经验写成易错步骤的检查项，注明触发条件、操作、恢复方法和验收标准。安全回放失败与正常案例，说明未验项。排除敏感信息和一次性例外。只读或超出授权时仅报告缺口。"
       }
     }
   }

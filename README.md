@@ -28,7 +28,7 @@ Use **Quick** for a single request, append **Professional** for a more detailed 
 
 **What should the agent decide?** Ask about consequential scope choices, handle routine professional work automatically and offer optional improvements without implementing them. [Login and meeting examples](examples/missing-requirements.md).
 
-**Keep project Skills current** — [Record each confirmed requirement](prompts/workflow-to-skill.md) when first agreed, revise it when decisions change and review reusable practices before every delivery.
+**Keep project Skills current** — [Record each confirmed requirement](prompts/workflow-to-skill.md) when first agreed, revise it when decisions change and review reusable practices before every delivery. For authorized development, create or reuse `.agents/skills/` at the project root and use `.agents/skills/<skill-name>/SKILL.md` by default. Read-only tasks create nothing.
 
 ```sh
 python3 tools/build.py --level agent missing-requirements professional-completion proactive-suggestions workflow-to-skill
