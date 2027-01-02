@@ -28,7 +28,9 @@
 
 **哪些该问，哪些该直接做？** 关键需求边界由你决定，专业工作由 AI 主动完成，有价值的扩展只提建议。[查看登录与会议记录示例](examples/missing-requirements.md)。
 
-**持续维护项目 Skill**。首次确认就[记录项目开发要求](prompts/workflow-to-skill.md)，变更或取消时当次同步，每次交付前复查可复用经验和失效规则。 开发时默认在项目根目录创建或复用 `.agents/skills/`，每项写入 `.agents/skills/<技能名>/SKILL.md`。只读时不创建。
+**持续维护项目 Skill**。开发前匹配、读取并应用相关 Skill。首次确认就[记录项目开发要求](prompts/workflow-to-skill.md)，变更或取消时当次同步，每次交付前复查可复用经验和失效规则。开发时默认在项目根目录创建或复用 `.agents/skills/`，每项写入 `.agents/skills/<技能名>/SKILL.md`。只读时不创建。
+
+沿用项目目录约定。全局规则放在 `AGENTS.md`，决策和接口约定放在 `docs/`，回归测试放在 `tests/`。Skill 引用这些内容。代码或接口变更后，验证行为、更新受影响的步骤并清理过时指引。
 
 ```sh
 python3 tools/build.py --lang zh --level agent missing-requirements professional-completion proactive-suggestions workflow-to-skill

@@ -141,3 +141,16 @@ class LibraryTests(unittest.TestCase):
                     result = tool('build.py', '--lang', lang, '--level', level, 'workflow-to-skill')
                     self.assertIn(root, result)
                     self.assertEqual(result.count(f'.agents/skills/{name}/SKILL.md'), 1)
+
+    def test_skill_reuse_and_regression_guidance(self):
+        for lang, checks in [
+            ('en', ('read and apply', 'unverified', 'regression tests', 'code, architecture or API')),
+            ('zh', ('读取并应用', '未验证', '回归测试', '代码、架构或接口')),
+        ]:
+            for level in ('quick', 'pro', 'agent'):
+                with self.subTest(lang=lang, level=level):
+                    text = tool('build.py', '--lang', lang, '--level', level, 'workflow-to-skill')
+                    for term in ('AGENTS.md', '.agents/skills/', 'docs/', 'tests/', *checks):
+                        self.assertIn(term, text)
+                    if level == 'agent':
+                        self.assertIn('merge duplicates' if lang == 'en' else '合并重复', text)
