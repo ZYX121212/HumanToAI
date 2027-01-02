@@ -4,7 +4,7 @@
 
 [English](README.md) · [完整示例](examples/export.md#中文示例) · [贡献指南](CONTRIBUTING.md)
 
-33 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
+34 条中英双语提示词，帮助你讲清需求、评估方案和验证工程结果。每条都附有一个验收问题。
 
 ## 接入项目 · 复制给 Codex
 
@@ -28,8 +28,10 @@
 
 **哪些该问，哪些该直接做？** 关键需求边界由你决定，专业工作由 AI 主动完成，有价值的扩展只提建议。[查看登录与会议记录示例](examples/missing-requirements.md)。
 
+**交付前必查**。复盘实际操作和反复纠正的问题，在授权范围内当次[更新项目 Skill](prompts/workflow-to-skill.md)，把检查放到上次出错的步骤。
+
 ```sh
-python3 tools/build.py --lang zh --level agent missing-requirements professional-completion proactive-suggestions
+python3 tools/build.py --lang zh --level agent missing-requirements professional-completion proactive-suggestions workflow-to-skill
 ```
 
 ## 试试这一条
@@ -59,6 +61,7 @@ python3 tools/build.py --level agent --lang zh root-cause dead-paths end-to-end
 | [明确需求边界](prompts/missing-requirements.md) | 哪项决定确实需要用户做？ |
 | [自动补全专业要求](prompts/professional-completion.md) | 哪些必要工作已主动完成并验证？ |
 | [主动建议潜在需求](prompts/proactive-suggestions.md) | 拒绝这条建议后仍能拿到约定结果吗？ |
+| [将可复用流程和反复纠正的问题写入项目 Skill](prompts/workflow-to-skill.md) | 下次只看 Skill，能否发现上次的错误并验证结果？ |
 | [先理解再执行](prompts/understand.md) | 其他人能否判断任务何时完成？ |
 | [第一性原理](prompts/first-principles.md) | 什么约束排除了最便宜的方案？ |
 | [独立判断](prompts/independent.md) | 如果我改变偏好，证据还能支持原结论吗？ |

@@ -12,13 +12,16 @@ Paste the [starter prompt](README.md) into an agent working in the **target proj
 4. **Merge.** For manual integration use the plain markers in the example. Record the source commit and IDs. Preserve everything outside the section. On update compare the old block against its last accepted version using local history. Keep local additions and customizations. If the base is unknown, markers are ambiguous or edits conflict, leave that section untouched and propose a diff. Never silently drop previous IDs. Use the CLI protocol below for checksummed sections. Never mix formats.
 5. **Verify.** Review the diff and ensure a second identical pass would be empty. Check references and duplicate rules. Report changes, omissions and verification limits. No commit, deployment or permission changes without authorization. For removal preserve manual edits and remove only verified managed content.
 
-### Before a task
+### Task defaults
 
-For ordinary tasks recommend three distinct behaviors, skipping existing equivalents.
+For ordinary tasks recommend four distinct behaviors, skipping existing equivalents.
 
 - [Boundaries](prompts/missing-requirements.md) — Check the project first. Ask only if a consequential choice remains open, with a recommendation.
 - [Professional work](prompts/professional-completion.md) — Use applicable skills and checks automatically within scope. Do not ask whether to test or handle errors.
 - [Optional ideas](prompts/proactive-suggestions.md) — Explain the benefit and cost when useful. Keep extras out of the implementation until approved.
+- [Required before delivery](prompts/workflow-to-skill.md) — Review reusable workflows and recurring corrections. Update the project Skill within scope and replay the case.
+
+For upgrades from 0.5.0 or earlier, retain accepted IDs and add `workflow-to-skill` where applicable. Installation only adds the rule. Future tasks use the project's own Skill directory and permissions.
 
 Upgrading from 0.4.0? The old ID `missing-requirements` now covers boundaries. Keep it and all other previously selected IDs. Add `professional-completion` and `proactive-suggestions` for the full behavior. For manual sections merge all three by meaning. Preserve the read-only audit profile.
 
@@ -51,13 +54,16 @@ Add `--apply` after reviewing a preview. Removal leaves the file and may leave b
 4. **合并**。手工适配用[示例](examples/integration.md)中的普通标记，记录来源提交及 ID。保留区块外内容。更新前从本地历史找上次接受的版本，保留后续定制。基线未知、标记异常或有冲突时保留原文并提出差异建议。不要静默删除旧 ID。带摘要的区块使用上面的 CLI 格式，两种格式不要混用。
 5. **验证**。检查差异、引用、重复项，再运行一次应没有变化。报告选用理由、跳过项与验证边界。未经授权不提交、不发布、不改权限。卸载时只删除确认由工具管理的内容，保留自定义修改。
 
-### 任务开始前
+### 常规任务默认项
 
-常规任务默认推荐三项互补规则，已有等效要求时按含义去重。
+常规任务默认推荐四项互补规则，已有等效要求时按含义去重。
 
 - [明确需求边界](prompts/missing-requirements.md)。先查项目，只追问无法推断的关键决定，并给出推荐方案。
 - [自动补全专业要求](prompts/professional-completion.md)。在范围内自动匹配技能和检查，直接完成必要工作，不询问要不要测试或处理异常。
 - [主动建议潜在需求](prompts/proactive-suggestions.md)。有价值时说明扩展的收益和代价，未获同意不实现。
+- [交付前必查](prompts/workflow-to-skill.md)。复盘可复用流程和反复纠正的问题，在授权范围内更新项目 Skill 并回放验证。
+
+从 0.5.0 或更早版本升级时，保留已有 ID，按适用范围追加 `workflow-to-skill`。安装时只写规则。后续任务按项目自己的 Skill 目录和权限执行。
 
 从 0.4.0 更新时，旧 ID `missing-requirements` 现聚焦需求边界。保留它和之前选择的其他 ID，再追加 `professional-completion` 和 `proactive-suggestions`。手工区块按含义合并三条规则。只读全仓审计组合保持独立。
 

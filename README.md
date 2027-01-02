@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Worked example](examples/export.md) · [Contribute](CONTRIBUTING.md)
 
-33 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
+34 bilingual prompts for clearer requests, better decisions and verifiable software changes. Each pairs a copyable instruction with a question you can use to check the result.
 
 ## Integrate · Paste into Codex
 
@@ -28,8 +28,10 @@ Use **Quick** for a single request, append **Professional** for a more detailed 
 
 **What should the agent decide?** Ask about consequential scope choices, handle routine professional work automatically and offer optional improvements without implementing them. [Login and meeting examples](examples/missing-requirements.md).
 
+**Required before delivery** — Review recurring corrections and [update project Skills](prompts/workflow-to-skill.md) within scope so the next run can catch the same mistake.
+
 ```sh
-python3 tools/build.py --level agent missing-requirements professional-completion proactive-suggestions
+python3 tools/build.py --level agent missing-requirements professional-completion proactive-suggestions workflow-to-skill
 ```
 
 ## Try one
@@ -59,6 +61,7 @@ The tool joins selected instructions in order. Review the result for conflicting
 | [Discover requirement boundaries](prompts/missing-requirements.md) | Which decision belongs to the user? |
 | [Apply professional standards automatically](prompts/professional-completion.md) | What did the agent actually do and verify without prompting? |
 | [Suggest valuable extensions](prompts/proactive-suggestions.md) | Can I decline this idea and still get the agreed result? |
+| [Turn recurring work into project Skills](prompts/workflow-to-skill.md) | Can someone using the Skill alone catch the previous mistake and verify the result? |
 | [Understand before acting](prompts/understand.md) | Can someone else tell when the task is done? |
 | [First principles](prompts/first-principles.md) | Which constraint rules out the cheapest option? |
 | [Independent judgment](prompts/independent.md) | Would the recommendation survive a change in my stated preference? |

@@ -90,17 +90,19 @@ class LibraryTests(unittest.TestCase):
 
     def test_task_rules(self):
         profiles = json.loads((ROOT/'manifest.json').read_text())['profiles']
-        rules = ['missing-requirements', 'professional-completion', 'proactive-suggestions']
+        rules = ['missing-requirements', 'professional-completion', 'proactive-suggestions', 'workflow-to-skill']
         for name, ids in profiles.items():
             if name == 'repository-audit':
                 self.assertTrue(set(ids).isdisjoint(rules))
             else:
-                self.assertEqual(ids[:3], rules)
+                self.assertEqual(ids[:len(rules)], rules)
                 self.assertEqual(len(ids), len(set(ids)))
         for lang in ('en', 'zh'):
             with tempfile.TemporaryDirectory() as directory:
                 args = ['integrate.py', directory, '--lang', lang, '--apply', '--ids']
+                tool(*args, *rules[:-1])
                 tool(*args, *rules)
+                self.assertEqual(tool(*args, *rules).strip(), 'No changes.')
                 doc = (Path(directory)/'AGENTS.md').read_text()
                 for key in rules:
                     rule = tool('build.py', '--lang', lang, '--level', 'agent', key).strip()
